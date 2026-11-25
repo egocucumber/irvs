@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: irvs-notes
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: irvs-notes
+  template:
+    metadata:
+      labels:
+        app: irvs-notes
+    spec:
+      containers:
+        - name: app
+          image: irvs-notes:1.0.0
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: PGHOST
+              value: irvs-postgres
+            - name: PGDATABASE
+              value: notes
+            - name: PGUSER
+              value: notes
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: irvs-db-auth
+                  key: POSTGRES_PASSWORD
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 25m
+              memory: 48Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
