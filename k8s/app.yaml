@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: irvs-notes:1.0.0
+          image: docker.io/egocucumber123/irvs-notes:1.0.0
           ports:
             - name: http
               containerPort: 8000
