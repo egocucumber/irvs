@@ -1,0 +1,5 @@
+appImage: docker.io/egocucumber123/irvs-notes:1.0.0
+postgresImage: postgres:16-alpine
+existingSecret: irvs-db-auth
+storageClass: local-path
+storageSize: 256Mi
